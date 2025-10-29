@@ -369,14 +369,9 @@ call Send_pass_and_fail
 Cleanup2:
 !=================== display result ===============================
 call TIS_Upload                 !! Add by Jason TIS 20240430
-
 Sec_C=msec
 Mainloop_end=msec
-wait 3
-if DebugMode = 0 then
-    call Check_Machine_status('end')
-end if
-call Final_display
+!call Final_display
 
 !! ===== display rate ============================================
 !if AcTotest > 0 then
@@ -409,9 +404,17 @@ report is *
 if Logging then
   log board end Status
 ! log out Log_Path$ & datetime$ & System$ & th$
-  log out SpecialPath$& File_name$& Dateandtime$&"_"& Serial$&".txt";append |log clear
+!  log out SpecialPath$& File_name$& Dateandtime$&"_"& Serial$&".txt";append |log clear
+  Log_Out_Name$ = SpecialPath$ & Log_Name$
+  log out Log_Out_Name$;append |log clear
+  call Upload_analog_Result(Log_Out_Name$, Serial$)  !! Add by Jason SPC 20250528
   log clear
 end if
+wait 3
+if DebugMode = 0 then
+    call Check_Machine_status('end')
+end if
+call Final_display
 report clear
 clear failures
 Logging_Started = False
@@ -2111,42 +2114,42 @@ global Status
    test "analog/pr205"
    test "analog/pr240"
 !T   test "analog/pr278"  !remove_probe_for_pwr<- 12V_HSC1_ADR1
-   test "analog/pr299"
-   test "analog/pr300"
-   test "analog/pr304"
-   test "analog/pr314%jp1_2"
-   test "analog/pr322"
-   test "analog/pr343"
-   test "analog/pr344"
-   test "analog/pr348"
-   test "analog/pr358%jp1_2"
-   test "analog/pr366"
-   test "analog/pr387"
-   test "analog/pr388"
-   test "analog/pr392"
-   test "analog/pr402%jp1_2"
-   test "analog/pr410"
-   test "analog/pr431"
-   test "analog/pr432"
-   test "analog/pr436"
-   test "analog/pr446%jp1_2"
-   test "analog/pr475"
+!   test "analog/pr299"    !nopop david 20251029
+!   test "analog/pr300"    !nopop david 20251029
+!   test "analog/pr304"    !nopop david 20251029
+!   test "analog/pr314%jp1_2"    !nopop david 20251029
+!   test "analog/pr322"    !nopop david 20251029
+!   test "analog/pr343"    !nopop david 20251029
+!   test "analog/pr344"    !nopop david 20251029
+!   test "analog/pr348"    !nopop david 20251029
+!   test "analog/pr358%jp1_2"    !nopop david 20251029
+!   test "analog/pr366"    !nopop david 20251029
+!   test "analog/pr387"    !nopop david 20251029
+!   test "analog/pr388"    !nopop david 20251029
+!   test "analog/pr392"    !nopop david 20251029
+!   test "analog/pr402%jp1_2"    !nopop david 20251029
+!   test "analog/pr410"    !nopop david 20251029
+!   test "analog/pr431"    !nopop david 20251029
+!   test "analog/pr432"    !nopop david 20251029
+!   test "analog/pr436"    !nopop david 20251029
+!   test "analog/pr446%jp1_2"    !nopop david 20251029
+!   test "analog/pr475"    !nopop david 20251029
 !T   test "analog/pr476"  !remove_probe_for_pwr<- AGND_12V_HSC5
-   test "analog/pr480"
-   test "analog/pr490%jp1_2"
-   test "analog/pr498"
-   test "analog/pr519"
-   test "analog/pr520"
-   test "analog/pr524"
-   test "analog/pr534%jp1_2"
-   test "analog/pr564"
-   test "analog/pr568"
-   test "analog/pr578%jp1_2"
-   test "analog/pr586"
-   test "analog/pr607"
-   test "analog/pr608"
-   test "analog/pr612"
-   test "analog/pr622%jp1_2"
+!   test "analog/pr480"    !nopop david 20251029
+!   test "analog/pr490%jp1_2"    !nopop david 20251029
+!   test "analog/pr498"    !nopop david 20251029
+!   test "analog/pr519"    !nopop david 20251029
+!   test "analog/pr520"    !nopop david 20251029
+!   test "analog/pr524"    !nopop david 20251029
+!   test "analog/pr534%jp1_2"    !nopop david 20251029
+!   test "analog/pr564"    !nopop david 20251029
+!   test "analog/pr568"    !nopop david 20251029
+!   test "analog/pr578%jp1_2"    !nopop david 20251029
+!   test "analog/pr586"    !nopop david 20251029
+!   test "analog/pr607"    !nopop david 20251029
+!   test "analog/pr608"    !nopop david 20251029
+!   test "analog/pr612"    !nopop david 20251029
+!   test "analog/pr622%jp1_2"    !nopop david 20251029
    test "analog/pr1010"
    test "analog/pr1012"
 !T   test "analog/pr1077"  !remove_probe_for_pwr<- 48V_HSC3_TSNS_P
@@ -2156,7 +2159,7 @@ global Status
 !T   test "analog/pr1111"  !remove_probe_for_pwr<- 48V_HSC4_SOURCE
 !T   test "analog/pr1116"  !remove_probe_for_pwr<- 48V_HSC4_SCL
 !T   test "analog/pr1121"  !remove_probe_for_pwr<- 48V_HSC4_GATE
-   test "analog/pr1130"
+!   test "analog/pr1130"    !nopop david 20251029
    test "analog/r44"
    test "analog/r285"
    test "analog/r318"
@@ -2209,15 +2212,15 @@ global Status
 !T   test "analog/pr14"  !remove_probe_for_pwr<- 48V_HS1_VCAP
 !T   test "analog/pr15"  !remove_probe_for_pwr<- 48V_HS1_VCAP
 !T   test "analog/pr19"  !remove_probe_for_pwr<- 48V_HS1_VREG
-   test "analog/pr21"
-   test "analog/pr22"
+!   test "analog/pr21"    !nopop david 20251029
+!   test "analog/pr22"    !nopop david 20251029
 !T   test "analog/pr23"  !remove_probe_for_pwr<- 48V_HS1_VREG
 !T   test "analog/pr28"  !remove_probe_for_pwr<- 48V_HS1_VREG
 !T   test "analog/pr29"  !remove_probe_for_pwr<- 48V_HS1_VREG
 !T   test "analog/pr30"  !remove_probe_for_pwr<- 48V_HS1_VREG
-   test "analog/pr31"
-   test "analog/pr35"
-   test "analog/pr88"
+!   test "analog/pr31"    !nopop david 20251029
+!   test "analog/pr35"    !nopop david 20251029
+!   test "analog/pr88"    !nopop david 20251029
 !T   test "analog/pr96"  !remove_probe_for_pwr<- 48V_HS1_UVL
 !T   test "analog/pr97"  !remove_probe_for_pwr<- 48V_HS1_UVH
 !T   test "analog/pr98"  !remove_probe_for_pwr<- 48V_HS1_OV
@@ -2230,102 +2233,102 @@ global Status
 !T   test "analog/pr108"  !remove_probe_for_pwr<- 48V_HS2_VCAP
 !T   test "analog/pr109"  !remove_probe_for_pwr<- 48V_HS2_VCAP
 !T   test "analog/pr110"  !remove_probe_for_pwr<- 48V_HS2_ESTART_R
-   test "analog/pr113"
+!   test "analog/pr113"    !nopop david 20251029
 !T   test "analog/pr114"  !remove_probe_for_pwr<- 48V_HS2_ESTART_R
 !T   test "analog/pr116"  !remove_probe_for_pwr<- 48V_HS2_VCAP
 !T   test "analog/pr117"  !remove_probe_for_pwr<- 48V_HS2_VCAP
 !T   test "analog/pr122"  !remove_probe_for_pwr<- 48V_HS2_VREG
 !T   test "analog/pr124"  !remove_probe_for_pwr<- 48V_HS2_VREG
-   test "analog/pr125"
-   test "analog/pr126"
+!   test "analog/pr125"    !nopop david 20251029
+!   test "analog/pr126"    !nopop david 20251029
 !T   test "analog/pr127"  !remove_probe_for_pwr<- 48V_HS2_VREG
 !T   test "analog/pr130"  !remove_probe_for_pwr<- 48V_HS2_VREG
 !T   test "analog/pr131"  !remove_probe_for_pwr<- 48V_HS2_VREG
-   test "analog/pr133"
-   test "analog/pr136"
-   test "analog/pr191"
+!   test "analog/pr133"    !nopop david 20251029
+!   test "analog/pr136"    !nopop david 20251029
+!   test "analog/pr191"    !nopop david 20251029
 !T   test "analog/pr199"  !remove_probe_for_pwr<- 48V_HS2_UVL
 !T   test "analog/pr200"  !remove_probe_for_pwr<- 48V_HS2_UVH
 !T   test "analog/pr201"  !remove_probe_for_pwr<- 48V_HS2_OV
 !T   test "analog/pr202"  !remove_probe_for_pwr<- 48V_HS2_ISET
    test "analog/pr203"
    test "analog/pr204"
-   test "analog/pr206"
-   test "analog/pr216"
-   test "analog/pr217"
-   test "analog/pr218"
-   test "analog/pr219"
-   test "analog/pr220"
-   test "analog/pr221"
-   test "analog/pr222"
-   test "analog/pr226"
-   test "analog/pr227"
-   test "analog/pr228"
-   test "analog/pr238"
-   test "analog/pr239"
-   test "analog/pr241"
-   test "analog/pr251"
-   test "analog/pr252"
-   test "analog/pr253"
-   test "analog/pr254"
-   test "analog/pr255"
-   test "analog/pr256"
-   test "analog/pr260"
-   test "analog/pr261"
-   test "analog/pr262"
-   test "analog/pr263"
+!   test "analog/pr206"    !nopop david 20251029
+!   test "analog/pr216"    !nopop david 20251029
+!   test "analog/pr217"    !nopop david 20251029
+!   test "analog/pr218"    !nopop david 20251029
+!   test "analog/pr219"    !nopop david 20251029
+!   test "analog/pr220"    !nopop david 20251029
+!   test "analog/pr221"    !nopop david 20251029
+!   test "analog/pr222"    !nopop david 20251029
+!   test "analog/pr226"    !nopop david 20251029
+!   test "analog/pr227"    !nopop david 20251029
+!   test "analog/pr228"    !nopop david 20251029
+!   test "analog/pr238"    !nopop david 20251029
+!   test "analog/pr239"    !nopop david 20251029
+!   test "analog/pr241"    !nopop david 20251029
+!   test "analog/pr251"    !nopop david 20251029
+!   test "analog/pr252"    !nopop david 20251029
+!   test "analog/pr253"    !nopop david 20251029
+!   test "analog/pr254"    !nopop david 20251029
+!   test "analog/pr255"    !nopop david 20251029
+!   test "analog/pr256"    !nopop david 20251029
+!   test "analog/pr260"    !nopop david 20251029
+!   test "analog/pr261"    !nopop david 20251029
+!   test "analog/pr262"    !nopop david 20251029
+!   test "analog/pr263"    !nopop david 20251029
    test "analog/pr271"
    test "analog/pr272"
-   test "analog/pr274"
+!   test "analog/pr274"    !nopop david 20251029
 !T   test "analog/pr275"  !remove_probe_for_pwr<- 12V_HSC1_ADR1
 !T   test "analog/pr276"  !remove_probe_for_pwr<- 12V_HSC1_ADR2
 !T   test "analog/pr295"  !remove_probe_for_pwr<- 12V_HSC1_RETRY_N
-   test "analog/pr319"
-   test "analog/pr320"
+!   test "analog/pr319"    !nopop david 20251029
+!   test "analog/pr320"    !nopop david 20251029
 !T   test "analog/pr333"  !remove_probe_for_pwr<- 12V_HSC2_PSET
 !T   test "analog/pr340"  !remove_probe_for_pwr<- 12V_HSC2_ISET
 !T!  test "analog/pr360"    !.r  !remove_probe_for_pwr<- 12V_HSC2_GATE
 !T   test "analog/pr363"  !remove_probe_for_pwr<- 12V_HSC3_VCAP
 !T   test "analog/pr364"  !remove_probe_for_pwr<- 12V_HSC3_VCAP
-   test "analog/pr369"
-   test "analog/pr370"
+!   test "analog/pr369"    !nopop david 20251029
+!   test "analog/pr370"    !nopop david 20251029
 !T   test "analog/pr407"  !remove_probe_for_pwr<- 12V_HSC4_VCAP
 !T   test "analog/pr408"  !remove_probe_for_pwr<- 12V_HSC4_VCAP
-   test "analog/pr409"
+!   test "analog/pr409"    !nopop david 20251029
 !T!  test "analog/pr417"  !remove_probe_for_pwr<- 12V_HSC4_GATE
 !T   test "analog/pr418"  !remove_probe_for_pwr<- 12V_HSC4_PWGIN
 !T   test "analog/pr419"  !remove_probe_for_pwr<- 12V_HSC4_UV
 !T   test "analog/pr451"  !remove_probe_for_pwr<- 12V_HSC5_VCAP
 !T   test "analog/pr452"  !remove_probe_for_pwr<- 12V_HSC5_VCAP
 !T   test "analog/pr454"  !remove_probe_for_pwr<- AGND_12V_HSC5
-   test "analog/pr458"    !
-   test "analog/pr459"
+!   test "analog/pr458"    !nopop david 20251029
+!   test "analog/pr459"    !nopop david 20251029
 !T   test "analog/pr471"  !remove_probe_for_pwr<- 12V_HSC5_ISET
-   test "analog/pr473"
+!   test "analog/pr473"    !nopop david 20251029
 !T!  test "analog/pr492"   !.r  !remove_probe_for_pwr<- 12V_HSC5_GATE
 !T!  test "analog/pr493"   !.r  !remove_probe_for_pwr<- 12V_HSC5_GATE
-   test "analog/pr495"
-   test "analog/pr496"
+!   test "analog/pr495"    !nopop david 20251029
+!   test "analog/pr496"    !nopop david 20251029
 !T!  test "analog/pr531"   !.r  !remove_probe_for_pwr<- 12V_HSC6_TEMP
-   test "analog/pr532"
-   test "analog/pr539"
-   test "analog/pr540"
-   test "analog/pr542"
-   test "analog/pr547"
-   test "analog/pr548"
+!   test "analog/pr532"    !nopop david 20251029
+!   test "analog/pr539"    !nopop david 20251029
+!   test "analog/pr540"    !nopop david 20251029
+!   test "analog/pr542"    !nopop david 20251029
+!   test "analog/pr547"    !nopop david 20251029
+!   test "analog/pr548"    !nopop david 20251029
 !T   test "analog/pr551"  !remove_probe_for_pwr<- 12V_HSC7_UV
 !T   test "analog/pr552"  !remove_probe_for_pwr<- 12V_HSC7_OV
-   test "analog/pr562"
-   test "analog/pr563"
-   test "analog/pr566"
-   test "analog/pr577"
+!   test "analog/pr562"    !nopop david 20251029
+!   test "analog/pr563"    !nopop david 20251029
+!   test "analog/pr566"    !nopop david 20251029
+!   test "analog/pr577"    !nopop david 20251029
 !T   test "analog/pr583"  !remove_probe_for_pwr<- 12V_HSC8_VCAP
 !T   test "analog/pr584"  !remove_probe_for_pwr<- 12V_HSC8_VCAP
-   test "analog/pr585"
-   test "analog/pr605"
-   test "analog/pr606"
+!   test "analog/pr585"    !nopop david 20251029
+!   test "analog/pr605"    !nopop david 20251029
+!   test "analog/pr606"    !nopop david 20251029
 !T   test "analog/pr609"  !remove_probe_for_pwr<- 12V_HSC8_ISTART
-   test "analog/pr610"
+!   test "analog/pr610"    !nopop david 20251029
 !T!  test "analog/pr625"   !.r  !remove_probe_for_pwr<- 12V_HSC8_GATE
 !T!  test "analog/pr626"   !.r  !remove_probe_for_pwr<- 12V_HSC8_GATE
 !T   test "analog/pr627"  !remove_probe_for_pwr<- EFUSE1_1_SS
@@ -2338,7 +2341,7 @@ global Status
 !T   test "analog/pr638"  !remove_probe_for_pwr<- EFUSE1_1_DOC
 !T   test "analog/pr639"  !remove_probe_for_pwr<- EFUSE1_12VINSEN
 !T   test "analog/pr640"  !remove_probe_for_pwr<- EFUSE1_12VOSEN
-   test "analog/pr641"
+!   test "analog/pr641"    !nopop david 20251029
 !T   test "analog/pr642"  !remove_probe_for_pwr<- EFUSE1_1_MODE
 !T   test "analog/pr643"  !remove_probe_for_pwr<- EFUSE1_1_DOC
    test "analog/pr644"
@@ -2348,7 +2351,7 @@ global Status
 !T   test "analog/pr648"  !remove_probe_for_pwr<- EFUSE1_12VINSEN
 !T   test "analog/pr649"  !remove_probe_for_pwr<- EFUSE1_12VOSEN
    test "analog/pr650"
-   test "analog/pr651"
+!   test "analog/pr651"    !nopop david 20251029
 !T   test "analog/pr652"  !remove_probe_for_pwr<- EFUSE1_2_DOC
 !T   test "analog/pr653"  !remove_probe_for_pwr<- EFUSE1_IMON_R
 !T   test "analog/pr654"  !remove_probe_for_pwr<- EFUSE1_2_MODE
@@ -2358,10 +2361,10 @@ global Status
 !T   test "analog/pr659"  !remove_probe_for_pwr<- EFUSE1_2_MODE
    test "analog/pr662"
    test "analog/pr666"
-   test "analog/pr668"
+!   test "analog/pr668"    !nopop david 20251029
    test "analog/pr669"
    test "analog/pr670"
-   test "analog/pr671"
+!   test "analog/pr671"    !nopop david 20251029
    test "analog/pr672"
 !T   test "analog/pr673"  !remove_probe_for_pwr<- EFUSE2_1_SS
    test "analog/pr675"
@@ -2372,7 +2375,7 @@ global Status
 !T   test "analog/pr683"  !remove_probe_for_pwr<- EFUSE2_1_DOC
 !T   test "analog/pr684"  !remove_probe_for_pwr<- EFUSE2_VINUVW
 !T   test "analog/pr686"  !remove_probe_for_pwr<- EFUSE2_12VOSEN
-   test "analog/pr687"
+!   test "analog/pr687"    !nopop david 20251029
 !T   test "analog/pr688"  !remove_probe_for_pwr<- EFUSE2_1_MODE
 !T   test "analog/pr689"  !remove_probe_for_pwr<- EFUSE2_1_DOC
    test "analog/pr690"
@@ -2381,7 +2384,7 @@ global Status
    test "analog/pr693"
 !T   test "analog/pr695"  !remove_probe_for_pwr<- EFUSE2_12VOSEN
    test "analog/pr696"
-   test "analog/pr697"
+!   test "analog/pr697"    !nopop david 20251029
 !T   test "analog/pr698"  !remove_probe_for_pwr<- EFUSE2_2_DOC
 !T   test "analog/pr699"  !remove_probe_for_pwr<- EFUSE2_IMON
 !T   test "analog/pr700"  !remove_probe_for_pwr<- EFUSE2_2_MODE
@@ -2389,10 +2392,10 @@ global Status
 !T   test "analog/pr702"  !remove_probe_for_pwr<- EFUSE2_2_DOC
 !T   test "analog/pr705"  !remove_probe_for_pwr<- EFUSE2_2_MODE
 !T   test "analog/pr708"  !remove_probe_for_pwr<- EFUSE2_FAULT_TYPE
-   test "analog/pr714"
+!   test "analog/pr714"    !nopop david 20251029
    test "analog/pr715"
    test "analog/pr716"
-   test "analog/pr717"
+!   test "analog/pr717"    !nopop david 20251029
    test "analog/pr718"
 !T   test "analog/pr719"  !remove_probe_for_pwr<- EFUSE3_1_SS
    test "analog/pr721"
@@ -2404,7 +2407,7 @@ global Status
    test "analog/pr730"
 !T   test "analog/pr731"  !remove_probe_for_pwr<- EFUSE3_12VINSEN
 !T   test "analog/pr732"  !remove_probe_for_pwr<- EFUSE3_12VOSEN
-   test "analog/pr733"
+!   test "analog/pr733"    !nopop david 20251029
 !T   test "analog/pr734"  !remove_probe_for_pwr<- EFUSE3_1_MODE
 !T   test "analog/pr735"  !remove_probe_for_pwr<- EFUSE3_1_DOC
    test "analog/pr736"
@@ -2414,7 +2417,7 @@ global Status
    test "analog/pr740"
 !T   test "analog/pr741"  !remove_probe_for_pwr<- EFUSE3_12VOSEN
    test "analog/pr742"
-   test "analog/pr743"
+!   test "analog/pr743"    !nopop david 20251029
 !T   test "analog/pr744"  !remove_probe_for_pwr<- EFUSE3_IMON
 !T   test "analog/pr745"  !remove_probe_for_pwr<- EFUSE3_2_DOC
 !T   test "analog/pr746"  !remove_probe_for_pwr<- EFUSE3_2_MODE
@@ -2422,10 +2425,10 @@ global Status
 !T   test "analog/pr748"  !remove_probe_for_pwr<- EFUSE3_2_DOC
 !T   test "analog/pr751"  !remove_probe_for_pwr<- EFUSE3_2_MODE
    test "analog/pr754"
-   test "analog/pr760"
+!   test "analog/pr760"    !nopop david 20251029
    test "analog/pr761"
    test "analog/pr762"
-   test "analog/pr763"
+!   test "analog/pr763"    !nopop david 20251029
    test "analog/pr764"
 !T   test "analog/pr765"  !remove_probe_for_pwr<- EFUSE4_1_SS
    test "analog/pr767"
@@ -2437,7 +2440,7 @@ global Status
 !T   test "analog/pr776"  !remove_probe_for_pwr<- EFUSE4_VINUVW
 !T   test "analog/pr777"  !remove_probe_for_pwr<- EFUSE4_12VINSEN
 !T   test "analog/pr778"  !remove_probe_for_pwr<- EFUSE4_12VOSEN
-   test "analog/pr779"
+!   test "analog/pr779"    !nopop david 20251029
 !T   test "analog/pr780"  !remove_probe_for_pwr<- EFUSE4_1_MODE
 !T   test "analog/pr781"  !remove_probe_for_pwr<- EFUSE4_1_DOC
    test "analog/pr782"
@@ -2447,17 +2450,17 @@ global Status
 !T   test "analog/pr786"  !remove_probe_for_pwr<- EFUSE4_12VINSEN
 !T   test "analog/pr787"  !remove_probe_for_pwr<- EFUSE4_12VOSEN
    test "analog/pr788"
-   test "analog/pr790"
+!   test "analog/pr790"    !nopop david 20251029
 !T   test "analog/pr791"  !remove_probe_for_pwr<- EFUSE4_2_DOC
 !T   test "analog/pr792"  !remove_probe_for_pwr<- EFUSE4_2_MODE
    test "analog/pr793"
 !T   test "analog/pr794"  !remove_probe_for_pwr<- EFUSE4_2_DOC
 !T   test "analog/pr797"  !remove_probe_for_pwr<- EFUSE4_2_MODE
    test "analog/pr799"
-   test "analog/pr806"
+!   test "analog/pr806"    !nopop david 20251029
    test "analog/pr807"
    test "analog/pr808"
-   test "analog/pr809"
+!   test "analog/pr809"    !nopop david 20251029
    test "analog/pr810"
 !T   test "analog/pr811"  !remove_probe_for_pwr<- EFUSE5_1_SS
    test "analog/pr813"
@@ -2470,7 +2473,7 @@ global Status
    test "analog/pr822"
 !T   test "analog/pr823"  !remove_probe_for_pwr<- EFUSE5_12VINSEN
 !T   test "analog/pr824"  !remove_probe_for_pwr<- EFUSE5_12VOSEN
-   test "analog/pr825"
+!   test "analog/pr825"    !nopop david 20251029
 !T   test "analog/pr826"  !remove_probe_for_pwr<- EFUSE5_1_MODE
 !T   test "analog/pr827"  !remove_probe_for_pwr<- EFUSE5_1_DOC
    test "analog/pr828"
@@ -2480,7 +2483,7 @@ global Status
 !T   test "analog/pr832"  !remove_probe_for_pwr<- EFUSE5_12VOSEN
    test "analog/pr833"
    test "analog/pr834"
-   test "analog/pr835"
+!   test "analog/pr835"    !nopop david 20251029
 !T   test "analog/pr836"  !remove_probe_for_pwr<- EFUSE5_IMON
 !T   test "analog/pr837"  !remove_probe_for_pwr<- EFUSE5_2_DOC
 !T   test "analog/pr838"  !remove_probe_for_pwr<- EFUSE5_2_MODE
@@ -2488,10 +2491,10 @@ global Status
 !T   test "analog/pr840"  !remove_probe_for_pwr<- EFUSE5_2_DOC
 !T   test "analog/pr843"  !remove_probe_for_pwr<- EFUSE5_2_MODE
    test "analog/pr845"
-   test "analog/pr852"
+!   test "analog/pr852"    !nopop david 20251029
    test "analog/pr853"
    test "analog/pr854"
-   test "analog/pr855"
+!   test "analog/pr855"    !nopop david 20251029
    test "analog/pr856"
 !T   test "analog/pr857"  !remove_probe_for_pwr<- EFUSE6_1_SS
    test "analog/pr859"
@@ -2503,7 +2506,7 @@ global Status
    test "analog/pr868"
 !T   test "analog/pr869"  !remove_probe_for_pwr<- EFUSE6_12VINSEN
 !T   test "analog/pr870"  !remove_probe_for_pwr<- EFUSE6_12VOSEN
-   test "analog/pr871"
+!   test "analog/pr871"    !nopop david 20251029
 !T   test "analog/pr872"  !remove_probe_for_pwr<- EFUSE6_1_MODE
 !T   test "analog/pr873"  !remove_probe_for_pwr<- EFUSE6_1_DOC
    test "analog/pr874"
@@ -2513,7 +2516,7 @@ global Status
 !T   test "analog/pr878"  !remove_probe_for_pwr<- EFUSE6_12VOSEN
    test "analog/pr879"
    test "analog/pr880"
-   test "analog/pr881"
+!   test "analog/pr881"    !nopop david 20251029
 !T   test "analog/pr882"  !remove_probe_for_pwr<- EFUSE6_IMON
 !T   test "analog/pr883"  !remove_probe_for_pwr<- EFUSE6_2_DOC
 !T   test "analog/pr884"  !remove_probe_for_pwr<- EFUSE6_2_MODE
@@ -2521,10 +2524,10 @@ global Status
 !T   test "analog/pr886"  !remove_probe_for_pwr<- EFUSE6_2_DOC
 !T   test "analog/pr889"  !remove_probe_for_pwr<- EFUSE6_2_MODE
    test "analog/pr890"
-   test "analog/pr898"
+!   test "analog/pr898"    !nopop david 20251029
    test "analog/pr899"
    test "analog/pr900"
-   test "analog/pr901"
+!   test "analog/pr901"    !nopop david 20251029
    test "analog/pr902"
 !T   test "analog/pr903"  !remove_probe_for_pwr<- EFUSE7_1_SS
    test "analog/pr905"
@@ -2535,7 +2538,7 @@ global Status
 !T   test "analog/pr913"  !remove_probe_for_pwr<- EFUSE7_VINUVW
    test "analog/pr914"
 !T   test "analog/pr916"  !remove_probe_for_pwr<- EFUSE7_12VOSEN
-   test "analog/pr917"
+!   test "analog/pr917"    !nopop david 20251029
 !T   test "analog/pr918"  !remove_probe_for_pwr<- EFUSE7_1_MODE
 !T   test "analog/pr919"  !remove_probe_for_pwr<- EFUSE7_1_DOC
    test "analog/pr920"
@@ -2545,17 +2548,17 @@ global Status
 !T   test "analog/pr925"  !remove_probe_for_pwr<- EFUSE7_12VOSEN
    test "analog/pr926"
 !T   test "analog/pr927"  !remove_probe_for_pwr<- EFUSE7_IMON
-   test "analog/pr928"
+!   test "analog/pr928"    !nopop david 20251029
 !T   test "analog/pr929"  !remove_probe_for_pwr<- EFUSE7_2_DOC
 !T   test "analog/pr930"  !remove_probe_for_pwr<- EFUSE7_2_MODE
    test "analog/pr931"
 !T   test "analog/pr932"  !remove_probe_for_pwr<- EFUSE7_2_DOC
 !T   test "analog/pr935"  !remove_probe_for_pwr<- EFUSE7_2_MODE
    test "analog/pr936"
-   test "analog/pr944"
+!   test "analog/pr944"    !nopop david 20251029
    test "analog/pr945"
    test "analog/pr946"
-   test "analog/pr947"
+!   test "analog/pr947"    !nopop david 20251029
    test "analog/pr948"
 !T   test "analog/pr949"  !remove_probe_for_pwr<- EFUSE8_1_SS
    test "analog/pr951"
@@ -2566,7 +2569,7 @@ global Status
 !T   test "analog/pr959"  !remove_probe_for_pwr<- EFUSE8_VINUVW
    test "analog/pr960"
 !T   test "analog/pr962"  !remove_probe_for_pwr<- EFUSE8_12VOSEN
-   test "analog/pr963"
+!   test "analog/pr963"    !nopop david 20251029
 !T   test "analog/pr964"  !remove_probe_for_pwr<- EFUSE8_1_MODE
 !T   test "analog/pr965"  !remove_probe_for_pwr<- EFUSE8_1_DOC
    test "analog/pr966"
@@ -2575,7 +2578,7 @@ global Status
    test "analog/pr970"
 !T   test "analog/pr971"  !remove_probe_for_pwr<- EFUSE8_12VOSEN
    test "analog/pr972"
-   test "analog/pr973"
+!   test "analog/pr973"    !nopop david 20251029
 !T   test "analog/pr974"  !remove_probe_for_pwr<- EFUSE8_IMON
 !T   test "analog/pr975"  !remove_probe_for_pwr<- EFUSE8_2_DOC
 !T   test "analog/pr976"  !remove_probe_for_pwr<- EFUSE8_2_MODE
@@ -2583,20 +2586,20 @@ global Status
 !T   test "analog/pr978"  !remove_probe_for_pwr<- EFUSE8_2_DOC
 !T   test "analog/pr981"  !remove_probe_for_pwr<- EFUSE8_2_MODE
    test "analog/pr984"
-   test "analog/pr990"
+!   test "analog/pr990"    !nopop david 20251029
    test "analog/pr991"
    test "analog/pr992"
-   test "analog/pr993"
+!   test "analog/pr993"    !nopop david 20251029
    test "analog/pr994"
    test "analog/pr1007"
-   test "analog/pr1008"
+!   test "analog/pr1008"    !nopop david 20251029
    test "analog/pr1009"
-   test "analog/pr1011"
+!   test "analog/pr1011"    !nopop david 20251029
 !T   test "analog/pr1015"  !remove_probe_for_pwr<- 48V_HS1_GATE
 !T   test "analog/pr1018"  !remove_probe_for_pwr<- 48V_HS2_GATE
 !T   test "analog/pr1022"  !remove_probe_for_pwr<- 48V_HS1_ISET
 !T   test "analog/pr1023"  !remove_probe_for_pwr<- 48V_HS2_ISET
-   test "analog/pr1031"
+!   test "analog/pr1031"    !nopop david 20251029
    test "analog/pr1032"
    test "analog/pr1033"
    test "analog/pr1034"
@@ -2610,41 +2613,41 @@ global Status
 !T   test "analog/pr1074"  !remove_probe_for_pwr<- 48V_HSC3_MODE1
 !T   test "analog/pr1075"  !remove_probe_for_pwr<- 48V_HSC3_IST
 !T   test "analog/pr1079"  !remove_probe_for_pwr<- 48V_HSC3_TSNS_N
-   test "analog/pr1013"    !1M NOPOP
-   test "analog/pr1071"    !1M NOPOP
-   test "analog/pr1072"    !1M NOPOP
-   test "analog/pr1102"    !1M NOPOP
-   test "analog/pr1107"    !1M NOPOP
-   test "analog/pr1120"    !1M NOPOP
-   test "analog/pr1123"    !1M NOPOP
-   test "analog/pr1019"    !1M NOPOP
-   test "analog/pr1096"    !1M NOPOP
-   test "analog/pr1080"    !1M NOPOP
-   test "analog/pr1082"    !1M NOPOP
-   test "analog/pr1084"    !1M NOPOP
-   test "analog/pr1087"    !1M NOPOP
-   test "analog/pr1108"    !1M NOPOP
-   test "analog/pr1109"    !1M NOPOP
-   test "analog/pr1110"    !1M NOPOP
-   test "analog/pr1103"    !1M NOPOP
-   test "analog/pr1112"    !1M NOPOP
-   test "analog/pr1105"    !1M NOPOP
-   test "analog/pr1068"    !1M NOPOP
-   test "analog/pr1117"    !1M NOPOP
-   test "analog/pr1083"    !1M NOPOP
-   test "analog/pr1085"    !1M NOPOP
-   test "analog/pr1088"    !1M NOPOP
-   test "analog/pr1118"    !1M NOPOP
-   test "analog/pr1119"    !1M NOPOP
-   test "analog/pr1127"    !1M NOPOP
-   test "analog/pr1098"    !1M NOPOP
-   test "analog/pr1104"    !1M NOPOP
+!   test "analog/pr1013"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1071"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1072"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1102"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1107"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1120"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1123"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1019"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1096"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1080"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1082"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1084"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1087"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1108"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1109"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1110"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1103"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1112"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1105"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1068"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1117"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1083"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1085"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1088"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1118"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1119"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1127"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1098"    !1M NOPOP    !nopop david 20251029
+!   test "analog/pr1104"    !1M NOPOP    !nopop david 20251029
 
  ! test "analog/pc510"   !fixed node,on board 100nf,1M NOPOP
  ! test "analog/pc519"   !1M NOPOP
  ! test "analog/pc518"   !1M NOPOP
  ! test "analog/pc521"   !1M NOPOP
-   test "analog/pr1089"
+!   test "analog/pr1089"    !nopop david 20251029
 !T   test "analog/pr1097"  !remove_probe_for_pwr<- 48V_HSC3_VREG
 !T   test "analog/pr1099"  !remove_probe_for_pwr<- 48V_HSC3_FB
 !T   test "analog/pr1100"  !remove_probe_for_pwr<- 48V_HSC3_FB
@@ -2654,15 +2657,15 @@ global Status
 !T   test "analog/pr1125"  !remove_probe_for_pwr<- 48V_HSC4_FB
 !T   test "analog/pr1126"  !remove_probe_for_pwr<- 48V_HSC4_MODE1
 !T   test "analog/pr1128"  !remove_probe_for_pwr<- 48V_HSC4_IST
-   test "analog/pr1129"
-   test "analog/pr1140"
+!   test "analog/pr1129"    !nopop david 20251029
+!   test "analog/pr1140"    !nopop david 20251029
    test "analog/pr1141"
    test "analog/pr1142"
    test "analog/pr1143"
    test "analog/pr1144"
    test "analog/pr1145"
    test "analog/pr1147"
-   test "analog/pr1148"
+!   test "analog/pr1148"    !nopop david 20251029
    test "analog/pr1149"
    test "analog/pr1150"
    test "analog/pr1151"
@@ -2670,7 +2673,7 @@ global Status
    test "analog/pr1154"
    test "analog/pr1155"
    test "analog/pr1156"
-   test "analog/pr1157"
+!   test "analog/pr1157"    !nopop david 20251029
    test "analog/pr1162"
    test "analog/pr1164"
    test "analog/pr1165"
@@ -2685,7 +2688,7 @@ global Status
    test "analog/pr1186"
    test "analog/pr1187"
    test "analog/pr1188"
-   test "analog/pr1189"
+!   test "analog/pr1189"    !nopop david 20251029
    test "analog/pr1190"
    test "analog/pr1191"
    test "analog/pr1192"
@@ -2703,61 +2706,61 @@ global Status
    test "analog/pr1219"
    test "analog/pr1220"
    test "analog/pr1221"
-   test "analog/pr1222"
-   test "analog/pr1227"
-   test "analog/pr1228"
+!   test "analog/pr1222"    !nopop david 20251029
+!   test "analog/pr1227"    !nopop david 20251029
+!   test "analog/pr1228"    !nopop david 20251029
    test "analog/r8"
    test "analog/r12"
-   test "analog/r41"
-   test "analog/r42"
-   test "analog/r43"
-   test "analog/r47"
-   test "analog/r48"
-   test "analog/r49"
-   test "analog/r50"
-   test "analog/r51"
-   test "analog/r57"
-   test "analog/r58"
-   test "analog/r59"
+!   test "analog/r41"    !nopop david 20251029
+!   test "analog/r42"    !nopop david 20251029
+!   test "analog/r43"    !nopop david 20251029
+!   test "analog/r47"    !nopop david 20251029
+!   test "analog/r48"    !nopop david 20251029
+!   test "analog/r49"    !nopop david 20251029
+!   test "analog/r50"    !nopop david 20251029
+!   test "analog/r51"    !nopop david 20251029
+!   test "analog/r57"    !nopop david 20251029
+!   test "analog/r58"    !nopop david 20251029
+!   test "analog/r59"    !nopop david 20251029
    test "analog/r64"
    test "analog/r66"
    test "analog/r70"
    test "analog/r71"
-   test "analog/r82"
-   test "analog/r83"
-   test "analog/r92"
+!   test "analog/r82"    !nopop david 20251029
+!   test "analog/r83"    !nopop david 20251029
+!   test "analog/r92"    !nopop david 20251029
    test "analog/r95"
    test "analog/r96"
    test "analog/r100"
-   test "analog/r101"
-   test "analog/r103"
-   test "analog/r105"
-   test "analog/r106"
+!   test "analog/r101"    !nopop david 20251029
+!   test "analog/r103"    !nopop david 20251029
+!   test "analog/r105"    !nopop david 20251029
+!   test "analog/r106"    !nopop david 20251029
    test "analog/r107"
-   test "analog/r108"
+!   test "analog/r108"    !nopop david 20251029
    test "analog/r110"
-   test "analog/r111"
-   test "analog/r113"
-   test "analog/r118"
-   test "analog/r124"
+!   test "analog/r111"    !nopop david 20251029
+!   test "analog/r113"    !nopop david 20251029
+!   test "analog/r118"    !nopop david 20251029
+!   test "analog/r124"    !nopop david 20251029
    test "analog/r128"
    test "analog/r129"
-   test "analog/r132"
-   test "analog/r133"
+!   test "analog/r132"    !nopop david 20251029
+!   test "analog/r133"    !nopop david 20251029
    test "analog/r144"
    test "analog/r145"
-   test "analog/r167"
-   test "analog/r168"
+!   test "analog/r167"    !nopop david 20251029
+!   test "analog/r168"    !nopop david 20251029
    test "analog/r173"
-   test "analog/r175"
-   test "analog/r176"
-   test "analog/r177"
-   test "analog/r179"
-   test "analog/r184"
-   test "analog/r193"
+!   test "analog/r175"    !nopop david 20251029
+!   test "analog/r176"    !nopop david 20251029
+!   test "analog/r177"    !nopop david 20251029
+!   test "analog/r179"    !nopop david 20251029
+!   test "analog/r184"    !nopop david 20251029
+!   test "analog/r193"    !nopop david 20251029
    test "analog/r223"
-   test "analog/r235"
-   test "analog/r255"
+!   test "analog/r235"    !nopop david 20251029
+!   test "analog/r255"    !nopop david 20251029
    test "analog/r279"
    test "analog/r286"
    test "analog/r296"
@@ -2775,50 +2778,50 @@ global Status
    test "analog/r329"
    test "analog/r330"
    test "analog/r333"
-   test "analog/r335"
-   test "analog/r336"
-   test "analog/r337"
-   test "analog/r338"
-   test "analog/r339"
-   test "analog/r340"
-   test "analog/r341"
-   test "analog/r342"
-   test "analog/r343"
-   test "analog/r344"
-   test "analog/r347"
-   test "analog/r348"
+!   test "analog/r335"    !nopop david 20251029
+!   test "analog/r336"    !nopop david 20251029
+!   test "analog/r337"    !nopop david 20251029
+!   test "analog/r338"    !nopop david 20251029
+!   test "analog/r339"    !nopop david 20251029
+!   test "analog/r340"    !nopop david 20251029
+!   test "analog/r341"    !nopop david 20251029
+!   test "analog/r342"    !nopop david 20251029
+!   test "analog/r343"    !nopop david 20251029
+!   test "analog/r344"    !nopop david 20251029
+!   test "analog/r347"    !nopop david 20251029
+!   test "analog/r348"    !nopop david 20251029
 !T   test "analog/r351"  !remove_probe_for_pwr<- 48V_HS1_UVL
 !T   test "analog/r352"  !remove_probe_for_pwr<- 48V_HS1_UVH
 !T   test "analog/r353"  !remove_probe_for_pwr<- 48V_HS1_OV
 !T   test "analog/r354"  !remove_probe_for_pwr<- 48V_HS2_UVL
 !T   test "analog/r355"  !remove_probe_for_pwr<- 48V_HS2_UVH
 !T   test "analog/r356"  !remove_probe_for_pwr<- 48V_HS2_OV
-   test "analog/r365"
-   test "analog/r366"
+!   test "analog/r365"    !nopop david 20251029
+!  test "analog/r366"    !nopop david 20251029
    test "analog/r367"
-   test "analog/r368"
-   test "analog/r369"
+!   test "analog/r368"    !nopop david 20251029
+!   test "analog/r369"    !nopop david 20251029
    test "analog/r370"
-   test "analog/r371"
-   test "analog/r372"
+!   test "analog/r371"    !nopop david 20251029
+!   test "analog/r372"    !nopop david 20251029
    test "analog/r373"
-   test "analog/r374"
-   test "analog/r375"
+!   test "analog/r374"    !nopop david 20251029
+!   test "analog/r375"    !nopop david 20251029
    test "analog/r376"
-   test "analog/r377"
-   test "analog/r378"
+!   test "analog/r377"    !nopop david 20251029
+!   test "analog/r378"    !nopop david 20251029
    test "analog/r379"
-   test "analog/r380"
-   test "analog/r381"
+!   test "analog/r380"    !nopop david 20251029
+!   test "analog/r381"    !nopop david 20251029
    test "analog/r382"
-   test "analog/r383"
-   test "analog/r384"
+!   test "analog/r383"    !nopop david 20251029
+!   test "analog/r384"    !nopop david 20251029
    test "analog/r385"
-   test "analog/r386"
-   test "analog/r387"
+!   test "analog/r386"    !nopop david 20251029
+!   test "analog/r387"    !nopop david 20251029
    test "analog/r388"
-   test "analog/r406"
-   test "analog/r413"
+!   test "analog/r406"    !nopop david 20251029
+!   test "analog/r413"    !nopop david 20251029
 !T   test "analog/r432"  !remove_probe_for_pwr<- 12V_HSC1_ISET
 !T   test "analog/r433"  !remove_probe_for_pwr<- 12V_HSC5_ISET
 !T   test "analog/r438"  !remove_probe_for_pwr<- 12V_HSC3_ISET
@@ -2826,22 +2829,22 @@ global Status
 !T   test "analog/r445"  !remove_probe_for_pwr<- 12V_HSC6_ISET
 !T   test "analog/r450"  !remove_probe_for_pwr<- 12V_HSC4_ISET
 !T   test "analog/r451"  !remove_probe_for_pwr<- 12V_HSC8_ISET
-   test "analog/r470"
-   test "analog/r471"
+!  test "analog/r470"    !nopop david 20251029
+!   test "analog/r471"    !nopop david 20251029
 !T!  test "analog/r472"    !.r  !remove_probe_for_pwr<- 12V_HSC1_TIMER
 !T!  test "analog/r473"    !.r  !remove_probe_for_pwr<- 12V_HSC2_TIMER
-   test "analog/r480"
-   test "analog/r484"
+!   test "analog/r480"    !nopop david 20251029
+!   test "analog/r484"    !nopop david 20251029
 !T!  test "analog/r485"    !.r  !remove_probe_for_pwr<- 12V_HSC3_TIMER
 !T!  test "analog/r486"    !.r  !remove_probe_for_pwr<- 12V_HSC4_TIMER
-   test "analog/r493"
-   test "analog/r495"
-   test "analog/r496"
+!   test "analog/r493"    !nopop david 20251029
+!   test "analog/r495"    !nopop david 20251029
+!   test "analog/r496"    !nopop david 20251029
 !T!  test "analog/r497"    !.r  !remove_probe_for_pwr<- 12V_HSC5_TIMER
 !T!  test "analog/r498"    !.r  !remove_probe_for_pwr<- 12V_HSC6_TIMER
-   test "analog/r500"
-   test "analog/r507"
-   test "analog/r508"
+!   test "analog/r500"    !nopop david 20251029
+!  test "analog/r507"    !nopop david 20251029
+!   test "analog/r508"    !nopop david 20251029
 !T!  test "analog/r509"    !.r  !remove_probe_for_pwr<- 12V_HSC7_TIMER
 !T!  test "analog/r510"    !.r  !remove_probe_for_pwr<- 12V_HSC8_TIMER
    test "analog/r518"
@@ -2880,43 +2883,43 @@ global Status
 !T   test "analog/r626"  !remove_probe_for_pwr<- P48V_PSU_R1
 !T   test "analog/r640"  !remove_probe_for_pwr<- VSENSE_TPS_ILIM
 !T   test "analog/r641"  !remove_probe_for_pwr<- P48V_PSU_TPS_ILIM
-   test "analog/r645"
-   test "analog/r649"
-   test "analog/r651"
-   test "analog/r652"
-   test "analog/r653"
+!   test "analog/r645"    !nopop david 20251029
+!   test "analog/r649"    !nopop david 20251029
+!   test "analog/r651"    !nopop david 20251029
+!   test "analog/r652"    !nopop david 20251029
+!   test "analog/r653"    !nopop david 20251029
    test "analog/r656"
    test "analog/r658"
    test "analog/r660"
    test "analog/r661"
-   test "analog/r663"
-   test "analog/r667"
-   test "analog/r668"
-   test "analog/r675"
-   test "analog/r676"
-   test "analog/r1282"
-   test "analog/r1283"
-   test "analog/r1284"
-   test "analog/r1285"
-   test "analog/r1286"
-   test "analog/r1287"
-   test "analog/r1288"
-   test "analog/r1293"
-   test "analog/r1299"
-   test "analog/r1304"
-   test "analog/r1307"
-   test "analog/r1311"
-   test "analog/r1315"
-   test "analog/r1316"
-   test "analog/r1319"
-   test "analog/r1320"
-   test "analog/r1323"
+!   test "analog/r663"    !nopop david 20251029
+!   test "analog/r667"      !nopop david 20251029
+!   test "analog/r668"      !nopop david 20251029
+!   test "analog/r675"      !nopop david 20251029
+!   test "analog/r676"      !nopop david 20251029
+!   test "analog/r1282"     !nopop david 20251029
+!   test "analog/r1283"     !nopop david 20251029
+!   test "analog/r1284"     !nopop david 20251029
+!   test "analog/r1285"     !nopop david 20251029
+!   test "analog/r1286"     !nopop david 20251029
+!   test "analog/r1287"     !nopop david 20251029
+!   test "analog/r1288"     !nopop david 20251029
+!   test "analog/r1293"    !nopop david 20251029
+!   test "analog/r1299"     !nopop david 20251029
+!   test "analog/r1304"     !nopop david 20251029
+!   test "analog/r1307"     !nopop david 20251029
+!   test "analog/r1311"     !nopop david 20251029
+!   test "analog/r1315"     !nopop david 20251029
+!   test "analog/r1316"     !nopop david 20251029
+!   test "analog/r1319"     !nopop david 20251029
+!   test "analog/r1320"     !nopop david 20251029
+!   test "analog/r1323"    !nopop david 20251029
    test "analog/r1327"
 !T   test "analog/r1331"  !remove_probe_for_pwr<- VSENSE_UV
 !T   test "analog/r1332"  !remove_probe_for_pwr<- VSENSE_OV
 !T   test "analog/r1333"  !remove_probe_for_pwr<- P48V_PSU_UV
 !T   test "analog/r1334"  !remove_probe_for_pwr<- P48V_PSU_OV
-     test "analog/r1336"
+!     test "analog/r1336"    !nopop david 20251029
 !T   test "analog/r1339"  !remove_probe_for_pwr<- 48V_HS1_VCAP
 !T   test "analog/r1340"  !remove_probe_for_pwr<- 48V_HS1_VCAP
 !T   test "analog/r1343"  !remove_probe_for_pwr<- 48V_HS1_VCAP
@@ -2934,12 +2937,12 @@ global Status
    test "analog/r1383"
    test "analog/r1384"
    test "analog/r1385"
-   test "analog/r1386"
+!   test "analog/r1386"    !nopop david 20251029
    test "analog/r1387"
    test "analog/r1388"
    test "analog/r1389"
    test "analog/r1390"
-   test "analog/r1391"
+!   test "analog/r1391"    !nopop david 20251029
    test "analog/r1392"
    test "analog/r1393"
    test "analog/r1394"
@@ -2947,7 +2950,7 @@ global Status
    test "analog/r1396"
    test "analog/r1398"
    test "analog/r1399"
-   test "analog/r1400"
+!   test "analog/r1400"    !nopop david 20251029
    test "analog/r1403"
    test "analog/r1404"
    test "analog/r1405"
@@ -2955,26 +2958,26 @@ global Status
    test "analog/r1407"
    test "analog/r1408"
    test "analog/r1409"
-   test "analog/r1410"
-   test "analog/r1411"
+!   test "analog/r1410"    !nopop david 20251029
+!   test "analog/r1411"    !nopop david 20251029
    test "analog/r1413"
    test "analog/r1414"
    test "analog/r1415"
    test "analog/r1417"
    test "analog/r1418"
    test "analog/r1419"
-   test "analog/r1420"
-   test "analog/r1421"
-   test "analog/r1422"
-   test "analog/r1423"
-   test "analog/r1424"
-   test "analog/r1425"
+!   test "analog/r1420"    !nopop david 20251029
+!   test "analog/r1421"    !nopop david 20251029
+!   test "analog/r1422"    !nopop david 20251029
+!   test "analog/r1423"    !nopop david 20251029
+!   test "analog/r1424"    !nopop david 20251029
+!   test "analog/r1425"    !nopop david 20251029
    test "analog/r1428"
    test "analog/r1429"
    test "analog/r1430"
-   test "analog/r1431"
-   test "analog/r1433"
-   test "analog/r1437"
+!   test "analog/r1431"    !nopop david 20251029
+!   test "analog/r1433"    !nopop david 20251029
+!   test "analog/r1437"    !nopop david 20251029
    test "analog/r1441"
    test "analog/r1442"
    test "analog/r1443"
@@ -2984,19 +2987,19 @@ global Status
    test "analog/r1449"
    test "analog/r1451"
    test "analog/r1455"
-   test "analog/r1456"
-   test "analog/r1457"
-   test "analog/r1460"
+!   test "analog/r1456"    !nopop david 20251029
+!   test "analog/r1457"    !nopop david 20251029
+!   test "analog/r1460"    !nopop david 20251029
    test "analog/r1472"
    test "analog/r1473"
-   test "analog/r1476"
+!   test "analog/r1476"    !nopop david 20251029
    test "analog/r1520"
-   test "analog/r1528"
-   test "analog/r1534"
-   test "analog/r1546"
-   test "analog/r1547"
-   test "analog/r1548"
-   test "analog/r1549"
+!   test "analog/r1528"    !nopop david 20251029
+!   test "analog/r1534"    !nopop david 20251029
+!   test "analog/r1546"    !nopop david 20251029
+!   test "analog/r1547"    !nopop david 20251029
+!   test "analog/r1548"    !nopop david 20251029
+!   test "analog/r1549"    !nopop david 20251029
    test "analog/r1550"
    test "analog/cn1%presence"
    test "analog/cn2%presence"
@@ -3102,7 +3105,7 @@ global Status
 !!   test "analog/pc233"    !! 9.99pf
 !!   test "analog/pc234"    !! 9.99pf
 !!   test "analog/pc238"    !! 9.99pf
-     test "analog/pc241"
+!     test "analog/pc241"    !NOPOP David 2025/8/28
 !!   test "analog/pc243"    !! 9.99pf
 !!   test "analog/pc244"    !! 9.99pf
 !!   test "analog/pc245"    !! 9.99pf
@@ -3119,7 +3122,7 @@ global Status
 !!   test "analog/pc282"    !! 9.99pf
 !!   test "analog/pc286"    !! 9.99pf
 !!   test "analog/pc288"    !! 9.99pf
-     test "analog/pc289"
+!!     test "analog/pc289"    !NOPOP david 20251029
 !!   test "analog/pc290"    !! 9.99pf
 !!   test "analog/pc291"    !! 9.99pf
 !!   test "analog/pc297"    !! 9.99pf
@@ -3212,27 +3215,27 @@ global Status
 
 
 !!   test "analog/pc385"  !! 9.99pf
-     test "analog/pc209"
+!     test "analog/pc209"  !nopop  david 20251029
 !!   test "analog/pc349"  !! 9.99pf
      test "analog/pc356"  !  9F POP
-     test "analog/pc225"
+!     test "analog/pc225" !nopop  david 20251029
 !!   test "analog/pc367"  !! 9.99pf
      test "analog/pc374"  !9F POP
      test "analog/pc392"  !9F POP
-     test "analog/pc257"
+!     test "analog/pc257"  !nopop  david 20251029
 !!   test "analog/pc403"  !! 9.99pf
      test "analog/pc410"  !9F POP
-   test "analog/pc273"
+!   test "analog/pc273"   !nopop  david 20251029
 !!   test "analog/pc421"  !! 9.99pf
      test "analog/pc428"  !9F POP
 !!   test "analog/pc439"  !! 9.99pf
 
      test "analog/pc446"  !9F POP
 
-     test "analog/pc305"
+!     test "analog/pc305"   !nopop  david 20251029
 !!   test "analog/pc457"  !! 9.99pf
      test "analog/pc464"  !9F POP
-     test "analog/pc321"  !!009F change
+!!     test "analog/pc321"  !nopop  david 20251029
 !!   test "analog/pc475"  !! 9.99pf
    test "analog/ptc49"
 !!   test "analog/pc488"  !! 9.99pf
@@ -3343,19 +3346,19 @@ global Status
    test "analog/pr84"
    test "analog/pr185"
 !@   test "analog/pr311" !remove probe for pwrup
-   test "analog/pr312"
+!   test "analog/pr312"  !nopop david 20251029
 !@   test "analog/pr355" !remove probe for pwrup
-   test "analog/pr356"
+!   test "analog/pr356"  !nopop david 20251029
 !@   test "analog/pr399" !remove probe for pwrup
-   test "analog/pr400"
+!   test "analog/pr400" !nopop david 20251029
 !@   test "analog/pr443" !remove probe for pwrup
-   test "analog/pr444"
+!   test "analog/pr444" !nopop david 20251029
 !@   test "analog/pr487" !remove probe for pwrup
-   test "analog/pr488"
+!   test "analog/pr488" !nopop david 20251029
 !@   test "analog/pr575" !remove probe for pwrup
-   test "analog/pr576"
+!   test "analog/pr576" !nopop david 20251029
 !@   test "analog/pr619" !remove probe for pwrup
-   test "analog/pr620"
+!   test "analog/pr620"  !nopop david 20251029
 !@   test "analog/pr1076" !remove probe for pwrup
 !@   test "analog/r610" !remove probe for pwrup
 !@   test "analog/r625" !remove probe for pwrup
@@ -3369,44 +3372,44 @@ global Status
    test "analog/pr196"
    test "analog/pr197"
    test "analog/pr198"
-   test "analog/pr277"
+!   test "analog/pr277"    !nopop david 20251029
 !@   test "analog/pr285" !remove probe for pwrup
-   test "analog/pr313"
+!   test "analog/pr313"    !nopop david 20251029
 !@   test "analog/pr316" !remove probe for pwrup
 !@   test "analog/pr317" !remove probe for pwrup
 !@   test "analog/pr318" !remove probe for pwrup
-   test "analog/pr321"
+!   test "analog/pr321"    !nopop david 20251029
 !@   test "analog/pr329" !remove probe for pwrup
-   test "analog/pr357"
+!   test "analog/pr357"    !nopop david 20251029
 !@   test "analog/pr361" !remove probe for pwrup
 !@   test "analog/pr362" !remove probe for pwrup
-   test "analog/pr365"
+!   test "analog/pr365"    !nopop david 20251029
 !@   test "analog/pr373" !remove probe for pwrup
-   test "analog/pr401"
+!   test "analog/pr401"    !nopop david 20251029
 !@   test "analog/pr404" !remove probe for pwrup
 !@   test "analog/pr405" !remove probe for pwrup
 !@   test "analog/pr406" !remove probe for pwrup
-   test "analog/pr445"
+!   test "analog/pr445"    !nopop david 20251029
 !@   test "analog/pr448" !remove probe for pwrup
 !@   test "analog/pr449" !remove probe for pwrup
 !@   test "analog/pr450" !remove probe for pwrup
-   test "analog/pr453"
+!   test "analog/pr453"    !nopop david 20251029
 !@   test "analog/pr461" !remove probe for pwrup
-   test "analog/pr489"
+!   test "analog/pr489"     !nopop david 20251029
 !@   test "analog/pr494" !remove probe for pwrup
-   test "analog/pr497"
+!   test "analog/pr497"    !nopop david 20251029
 !@   test "analog/pr505" !remove probe for pwrup
-   test "analog/pr533"
+!   test "analog/pr533"    !nopop david 20251029
 !@   test "analog/pr536" !remove probe for pwrup
 !@   test "analog/pr537" !remove probe for pwrup
 !@   test "analog/pr538" !remove probe for pwrup
-   test "analog/pr541"
+!   test "analog/pr541"    !nopop david 20251029
 !@   test "analog/pr549" !remove probe for pwrup
 !@   test "analog/pr580" !remove probe for pwrup
 !@   test "analog/pr581" !remove probe for pwrup
 !@   test "analog/pr582" !remove probe for pwrup
 !@   test "analog/pr593" !remove probe for pwrup
-   test "analog/pr621"
+!   test "analog/pr621"    !nopop david 20251029
 !@   test "analog/pr624" !remove probe for pwrup
 !@   test "analog/pr1029" !remove probe for pwrup
 !@   test "analog/pr1041" !remove probe for pwrup
@@ -3423,20 +3426,20 @@ global Status
 !@   test "analog/pr601" !remove probe for pwrup
    test "analog/pr208"
    test "analog/pr243"
-   test "analog/pr298"
-   test "analog/pr342"
-   test "analog/pr386"
-   test "analog/pr430"
-   test "analog/pr474"
-   test "analog/pr518"
+!   test "analog/pr298"     !nopop david 20251029
+!   test "analog/pr342"    !nopop david 20251029
+!   test "analog/pr386"    !nopop david 20251029
+!   test "analog/pr430"    !nopop david 20251029
+!   test "analog/pr474"    !nopop david 20251029
+!   test "analog/pr518"    !nopop david 20251029
    test "analog/pr209"
    test "analog/pr246"
-   test "analog/pr302"
-   test "analog/pr346"
-   test "analog/pr390"
-   test "analog/pr434"
-   test "analog/pr478"
-   test "analog/pr522"
+!   test "analog/pr302"    !nopop david 20251029
+!   test "analog/pr346"    !nopop david 20251029
+!   test "analog/pr390"    !nopop david 20251029
+!   test "analog/pr434"    !nopop david 20251029
+!   test "analog/pr478"    !nopop david 20251029
+!   test "analog/pr522"    !nopop david 20251029
    test "analog/r1542"
    test "analog/r1545"
    test "analog/pr210"
@@ -3450,27 +3453,27 @@ global Status
    test "analog/pr250"
    test "analog/pr266"
    test "analog/pr229"
-   test "analog/r1310"
+!   test "analog/r1310"    !nopop david 20251029
    test "analog/pr242"
    test "analog/pr264"
 !@   test "analog/pr279" !remove probe for pwrup
-   test "analog/pr323"
-   test "analog/pr367"
-   test "analog/pr411"
+!   test "analog/pr323"    !nopop david 20251029
+!   test "analog/pr367"    !nopop david 20251029
+!   test "analog/pr411"    !nopop david 20251029
 !@   test "analog/pr455" !remove probe for pwrup
-   test "analog/pr499"
-   test "analog/pr543"
-   test "analog/pr587"
+!   test "analog/pr499"    !nopop david 20251029
+!   test "analog/pr543"    !nopop david 20251029
+!   test "analog/pr587"    !nopop david 20251029
 !@ test "analog/r621"     !remove probe for pwrup
 !@ test "analog/r637"     !remove probe for pwrup
-   test "analog/pr280"
-   test "analog/pr324"
-   test "analog/pr368"
-   test "analog/pr412"
-   test "analog/pr456"
-   test "analog/pr500"
-   test "analog/pr544"
-   test "analog/pr588"
+!   test "analog/pr280"    !nopop david 20251029
+!   test "analog/pr324"    !nopop david 20251029
+!   test "analog/pr368"    !nopop david 20251029
+!   test "analog/pr412"    !nopop david 20251029
+!   test "analog/pr456"    !nopop david 20251029
+!   test "analog/pr500"    !nopop david 20251029
+!   test "analog/pr544"    !nopop david 20251029
+!   test "analog/pr588"    !nopop david 20251029
 !@   test "analog/pr1027" !remove probe for pwrup
    test "analog/r45"
    test "analog/r67"
@@ -3484,52 +3487,52 @@ global Status
    test "analog/r126"
    test "analog/r131"
    test "analog/r174"
-   test "analog/r282"
-   test "analog/r469"
-   test "analog/r475"
-   test "analog/r476"
-   test "analog/r478"
-   test "analog/r482"
-   test "analog/r483"
-   test "analog/r488"
-   test "analog/r489"
-   test "analog/r491"
-   test "analog/r501"
-   test "analog/r503"
-   test "analog/r506"
-   test "analog/r512"
-   test "analog/r513"
+!   test "analog/r282"    !nopop david 20251029
+!   test "analog/r469"    !nopop david 20251029
+!   test "analog/r475"    !nopop david 20251029
+!   test "analog/r476"    !nopop david 20251029
+!   test "analog/r478"    !nopop david 20251029
+!   test "analog/r482"    !nopop david 20251029
+!   test "analog/r483"    !nopop david 20251029
+!   test "analog/r488"    !nopop david 20251029
+!   test "analog/r489"    !nopop david 20251029
+!   test "analog/r491"    !nopop david 20251029
+!   test "analog/r501"    !nopop david 20251029
+!   test "analog/r503"    !nopop david 20251029
+!   test "analog/r506"    !nopop david 20251029
+!   test "analog/r512"    !nopop david 20251029
+!   test "analog/r513"    !nopop david 20251029
    test "analog/r646"
    test "analog/r648"
    test "analog/r650"
-   test "analog/pr281"
-   test "analog/pr282"
-   test "analog/pr283"
-   test "analog/pr284"
-   test "analog/pr290"
-   test "analog/pr372"
-   test "analog/pr378"
-   test "analog/pr413"
-   test "analog/pr414"
-   test "analog/pr415"
-   test "analog/pr416"
-   test "analog/pr422"
-   test "analog/pr457"
-   test "analog/pr460"
-   test "analog/pr466"
-   test "analog/pr501"
-   test "analog/pr502"
-   test "analog/pr503"
-   test "analog/pr504"
-   test "analog/pr510"
-   test "analog/pr545"
-   test "analog/pr546"
-   test "analog/pr554"
-   test "analog/pr589"
-   test "analog/pr590"
-   test "analog/pr591"
-   test "analog/pr592"
-   test "analog/pr598"
+!   test "analog/pr281"    !nopop david 20251029
+!   test "analog/pr282"    !nopop david 20251029
+!   test "analog/pr283"    !nopop david 20251029
+!   test "analog/pr284"    !nopop david 20251029
+!   test "analog/pr290"    !nopop david 20251029
+!   test "analog/pr372"    !nopop david 20251029
+!   test "analog/pr378"    !nopop david 20251029
+!   test "analog/pr413"    !nopop david 20251029
+!   test "analog/pr414"    !nopop david 20251029
+!   test "analog/pr415"    !nopop david 20251029
+!   test "analog/pr416"    !nopop david 20251029
+!   test "analog/pr422"    !nopop david 20251029
+!   test "analog/pr457"    !nopop david 20251029
+!   test "analog/pr460"    !nopop david 20251029
+!   test "analog/pr466"     !nopop david 20251029
+!   test "analog/pr501"     !nopop david 20251029
+!   test "analog/pr502"     !nopop david 20251029
+!   test "analog/pr503"     !nopop david 20251029
+!   test "analog/pr504"     !nopop david 20251029
+!   test "analog/pr510"     !nopop david 20251029
+!   test "analog/pr545"     !nopop david 20251029
+!   test "analog/pr546"     !nopop david 20251029
+!   test "analog/pr554"     !nopop david 20251029
+!   test "analog/pr589"     !nopop david 20251029
+!   test "analog/pr590"     !nopop david 20251029
+!   test "analog/pr591"     !nopop david 20251029
+!   test "analog/pr592"     !nopop david 20251029
+!   test "analog/pr598"    !nopop david 20251029
   test "analog/pr997"
    test "analog/r7"
    test "analog/r15"
@@ -3596,24 +3599,24 @@ global Status
 !@   test "analog/pr288" !remove probe for pwrup
 !@   test "analog/pr289" !remove probe for pwrup
 !@   test "analog/pr296" !remove probe for pwrup
-   test "analog/pr297"
+!   test "analog/pr297"    !nopop david 20251029
 !@   test "analog/pr301" !remove probe for pwrup
 !@   test "analog/pr330" !remove probe for pwrup
 !@   test "analog/pr331" !remove probe for pwrup
 !@   test "analog/pr332" !remove probe for pwrup
-   test "analog/pr341"
+ !  test "analog/pr341"    !nopop david 20251029
 !@   test "analog/pr345" !remove probe for pwrup
-   test "analog/pr374"
+!   test "analog/pr374"    !nopop david 20251029
 !@   test "analog/pr375" !remove probe for pwrup
 !@   test "analog/pr376" !remove probe for pwrup
 !@   test "analog/pr377" !remove probe for pwrup
 !@   test "analog/pr384" !remove probe for pwrup
-   test "analog/pr385"
+!   test "analog/pr385"    !nopop david 20251029
 !@   test "analog/pr389" !remove probe for pwrup
 !@   test "analog/pr420" !remove probe for pwrup
 !@   test "analog/pr421" !remove probe for pwrup
 !@   test "analog/pr428" !remove probe for pwrup
-   test "analog/pr429"
+!   test "analog/pr429"    !nopop david 20251029
 !@   test "analog/pr433" !remove probe for pwrup
 !@   test "analog/pr462" !remove probe for pwrup
 !@   test "analog/pr463" !remove probe for pwrup
@@ -3625,12 +3628,12 @@ global Status
 !@   test "analog/pr508" !remove probe for pwrup
 !@   test "analog/pr509" !remove probe for pwrup
 !@   test "analog/pr516" !remove probe for pwrup
-   test "analog/pr517"
-   test "analog/pr521"
+!   test "analog/pr517"    !nopop david 20251029
+!   test "analog/pr521"    !nopop david 20251029
 !@   test "analog/pr550" !remove probe for pwrup
 !@   test "analog/pr553" !remove probe for pwrup
 !@   test "analog/pr560" !remove probe for pwrup
-   test "analog/pr561"
+!   test "analog/pr561"    !nopop david 20251029
 !@   test "analog/pr565" !remove probe for pwrup
 !@   test "analog/pr594" !remove probe for pwrup
 !@   test "analog/pr595" !remove probe for pwrup
@@ -3640,20 +3643,20 @@ global Status
 !@   test "analog/pr999" !remove probe for pwrup
    test "analog/pr1002"
    test "analog/r9"
-   test "analog/r474"
-   test "analog/r477"
-   test "analog/r487"
-   test "analog/r490"
-   test "analog/r499"
-   test "analog/r502"
-   test "analog/r511"
-   test "analog/r514"
+!   test "analog/r474"    !nopop david 20251029
+!   test "analog/r477"    !nopop david 20251029
+!   test "analog/r487"    !nopop david 20251029
+!   test "analog/r490"    !nopop david 20251029
+!   test "analog/r499"    !nopop david 20251029
+!   test "analog/r502"    !nopop david 20251029
+!   test "analog/r511"    !nopop david 20251029
+!   test "analog/r514"    !nopop david 20251029
    test "analog/r664"
    test "analog/r665"
    test "analog/r666"
 !@   test "analog/pr291" !remove probe for pwrup
 !@   test "analog/pr335" !remove probe for pwrup
-   test "analog/pr379"
+!   test "analog/pr379"    !nopop david 20251029
 !@   test "analog/pr423" !remove probe for pwrup
 !@   test "analog/pr467" !remove probe for pwrup
 !@   test "analog/pr511" !remove probe for pwrup
@@ -3680,7 +3683,7 @@ global Status
 !@   test "analog/pr391" !remove probe for pwrup
 !@   test "analog/pr435" !remove probe for pwrup
 !@   test "analog/pr479" !remove probe for pwrup
-   test "analog/pr523"
+!   test "analog/pr523"    !nopop david 20251029
 !@   test "analog/pr567" !remove probe for pwrup
 !@   test "analog/pr611" !remove probe for pwrup
 !@   test "analog/pr339" !remove probe for pwrup
@@ -3692,10 +3695,10 @@ global Status
 !@   test "analog/pr603" !remove probe for pwrup
 !@   test "analog/pr998" !remove probe for pwrup
    test "analog/r102"
-   test "analog/r104"
+!   test "analog/r104"    !nopop david 20251029
    test "analog/r109"
    test "analog/r169"
-   test "analog/r278"
+!   test "analog/r278"    !nopop david 20251029
    test "analog/r280"
    test "analog/r291"
    test "analog/r293"
@@ -3704,8 +3707,8 @@ global Status
    test "analog/r346"
    test "analog/r392"
    test "analog/r393"
-   test "analog/r420"
-   test "analog/r427"
+!   test "analog/r420"    !nopop david 20251029
+!   test "analog/r427"    !nopop david 20251029
    test "analog/r515"
    test "analog/r516"
    test "analog/r517"
@@ -3730,12 +3733,12 @@ global Status
    test "analog/r654"
    test "analog/r677"
    test "analog/r678"
-   test "analog/r1294"
-   test "analog/r1300"
-   test "analog/r1301"
-   test "analog/r1308"
-   test "analog/r1312"
-   test "analog/r1324"
+!   test "analog/r1294"    !nopop david 20251029
+!   test "analog/r1300"    !nopop david 20251029
+!   test "analog/r1301"    !nopop david 20251029
+!   test "analog/r1308"    !nopop david 20251029
+!   test "analog/r1312"    !nopop david 20251029
+!   test "analog/r1324"    !nopop david 20251029
    test "analog/r1335"
    test "analog/r1361"
    test "analog/r1362"
@@ -3764,11 +3767,11 @@ global Status
    test "analog/r1551"
    test "analog/r1552"
    test "analog/r1553"
-   test "analog/pr371"
+!   test "analog/pr371"    !nopop david 20251029
 !@   test "analog/pr995" !remove probe for pwrup
 !@   test "analog/pr996" !remove probe for pwrup
    test "analog/pr1000"
-   test "analog/r1322"
+!   test "analog/r1322"    !nopop david 20251029
 !@   test "analog/pr1101" !remove probe for pwrup
 !@   test "analog/pr1113" !remove probe for pwrup
    test "analog/r6"
@@ -3804,7 +3807,7 @@ global Status
    test "analog/r294"
    test "analog/r297"
    test "analog/r298"
-   test "analog/r466"
+!   test "analog/r466"    !nopop david 20251029
    test "analog/r182"
    test "analog/r183"
    test "analog/r185"
@@ -3821,10 +3824,10 @@ global Status
 !@   test "analog/r363" !remove probe for pwrup
 !@   test "analog/r364" !remove probe for pwrup
 !@   test "analog/r389" !remove probe for pwrup
-   test "analog/r400"
-   test "analog/r401"
-   test "analog/r415"
-   test "analog/r421"
+!   test "analog/r400"    !nopop david 20251029
+!   test "analog/r401"    !nopop david 20251029
+!   test "analog/r415"    !nopop david 20251029
+!   test "analog/r421"    !nopop david 20251029
 !@   test "analog/r402" !remove probe for pwrup
 !@   test "analog/r403" !remove probe for pwrup
 !@   test "analog/r409" !remove probe for pwrup
@@ -3833,21 +3836,21 @@ global Status
 !@   test "analog/r417" !remove probe for pwrup
 !@   test "analog/r423" !remove probe for pwrup
 !@   test "analog/r424" !remove probe for pwrup
-   test "analog/r404"
-   test "analog/r405"
-   test "analog/r411"
-   test "analog/r412"
-   test "analog/r418"
-   test "analog/r419"
-   test "analog/r425"
-   test "analog/r426"
+!   test "analog/r404"    !nopop david 20251029
+!   test "analog/r405"     !nopop david 20251029
+!   test "analog/r411"     !nopop david 20251029
+!   test "analog/r412"     !nopop david 20251029
+!   test "analog/r418"     !nopop david 20251029
+!   test "analog/r419"     !nopop david 20251029
+!   test "analog/r425"     !nopop david 20251029
+!   test "analog/r426"    !nopop david 20251029
    test "analog/r563"
-   test "analog/r407"
-   test "analog/r408"
-   test "analog/r414"
-   test "analog/r422"
+!   test "analog/r407"    !nopop david 20251029
+!   test "analog/r408"    !nopop david 20251029
+!   test "analog/r414"    !nopop david 20251029
+!   test "analog/r422"    !nopop david 20251029
 !@   test "analog/r428" !remove probe for pwrup
-   test "analog/r429"
+!   test "analog/r429"    !nopop david 20251029
 !@   test "analog/r435" !remove probe for pwrup
 !@   test "analog/r440" !remove probe for pwrup
 !@   test "analog/r441" !remove probe for pwrup
@@ -3856,21 +3859,21 @@ global Status
    test "analog/r1499"
 !!    test "analog/r1519"!remove probe for pwr
 !@   test "analog/r430" !remove probe for pwrup
-   test "analog/r431"
+!   test "analog/r431"    !nopop david 20251029
 !@   test "analog/r436" !remove probe for pwrup
 !@   test "analog/r437" !remove probe for pwrup
 !@   test "analog/r442" !remove probe for pwrup
 !@   test "analog/r443" !remove probe for pwrup
 !@   test "analog/r448" !remove probe for pwrup
 !@   test "analog/r449" !remove probe for pwrup
-   test "analog/r467"
-   test "analog/r468"
-   test "analog/r479"
-   test "analog/r481"
-   test "analog/r492"
-   test "analog/r494"
-   test "analog/r504"
-   test "analog/r505"
+!   test "analog/r467"    !nopop david 20251029
+!   test "analog/r468"    !nopop david 20251029
+!   test "analog/r479"    !nopop david 20251029
+!   test "analog/r481"    !nopop david 20251029
+!   test "analog/r492"    !nopop david 20251029
+!   test "analog/r494"    !nopop david 20251029
+!   test "analog/r504"    !nopop david 20251029
+!   test "analog/r505"    !nopop david 20251029
    test "analog/r581"
 !@   test "analog/r634" !remove probe for pwrup
 !@   test "analog/r619" !remove probe for pwrup
@@ -3883,20 +3886,20 @@ global Status
    test "analog/r639"
    test "analog/r1289"
    test "analog/r1290"
-   test "analog/r1295"
-   test "analog/r1297"
-   test "analog/r1302"
-   test "analog/r1305"
-   test "analog/r1309"
-   test "analog/r1313"
-   test "analog/r1317"
-   test "analog/r1321"
-   test "analog/r1296"
-   test "analog/r1298"
-   test "analog/r1306"
-   test "analog/r1314"
-   test "analog/r1318"
-   test "analog/r1303"
+!   test "analog/r1295"    !nopop david 20251029
+!   test "analog/r1297"    !nopop david 20251029
+!   test "analog/r1302"    !nopop david 20251029
+!   test "analog/r1305"    !nopop david 20251029
+!   test "analog/r1309"    !nopop david 20251029
+!   test "analog/r1313"    !nopop david 20251029
+!   test "analog/r1317"    !nopop david 20251029
+!   test "analog/r1321"    !nopop david 20251029
+!   test "analog/r1296"    !nopop david 20251029
+!   test "analog/r1298"    !nopop david 20251029
+!   test "analog/r1306"    !nopop david 20251029
+!   test "analog/r1314"    !nopop david 20251029
+!   test "analog/r1318"    !nopop david 20251029
+!   test "analog/r1303"    !nopop david 20251029
    test "analog/r1381"
    test "analog/r1541"
    test "analog/r1544"
@@ -6595,4 +6598,3 @@ sub Check_Machine_status(MODE$)
     assign @Txt to *
   end if
 subend
-
