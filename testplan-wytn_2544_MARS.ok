@@ -293,7 +293,7 @@ faoff,Err
 !!!=========== does not execute normal ========================
 
 
-faoff 1.5    !!jacky don't wait for printing ready
+faoff 1    !!jacky don't wait for printing ready
 
 
 if boardfailed then
@@ -4435,12 +4435,20 @@ global PMC_On
        test "digital/u1"      !NCA9535PWJ,0x40  !OK
 !@     test "digital/u2"      !NCA9535PWJ,0X42  !OK
 !@     test "digital/u4"      !NCA9535PWJ,0x46  !OK
-     wait 1
 
-  wait 500m
-  sps 1,5.00,0.50 !EX-RELAY!FM_BMC_12V_HSC1_EN-FM_BMC_12V_HSC1_EN connect to P3V3_STBY
-  wait 4
-  test "analog/pwr_check"
+       test "digital/u26"  !9F POP,Nopop !74AUP1G07GW
+       test "digital/u27"  !9F POP,Nopop !74AUP1G07GW
+       test "digital/u28"  !9F POP,Nopop !74AUP1G07GW
+       test "digital/u29"  !9F POP,Nopop !74AUP1G07GW
+       test "digital/u30"  !9F POP,Nopop !74AUP1G07GW
+       test "digital/u31"  !9F POP,Nopop !74AUP1G07GW
+       test "digital/u32"  !9F POP,Nopop !74AUP1G07GW
+       test "digital/u33"  !9F POP,Nopop !74AUP1G07GW
+
+       wait 1
+       sps 1,5.00,0.50 !EX-RELAY!FM_BMC_12V_HSC1_EN-FM_BMC_12V_HSC1_EN connect to P3V3_STBY
+       wait 3
+       test "analog/pwr_check"
 
 subend
 
@@ -4582,7 +4590,6 @@ global Status
    test "digital/u18"  !OK    !74LVC1G32GW
    test "digital/u19"  !OK    !SN74AHC1G08DCKR
 
-
    test "digital/pu27" !9F POP,maybe cause pwr down
    test "digital/pu30" !9F POP,maybe cause pwr down
    test "digital/pu33" !9F POP,maybe cause pwr down
@@ -4591,16 +4598,6 @@ global Status
    test "digital/pu42" !9F POP,maybe cause pwr down
    test "digital/pu45" !9F POP,maybe cause pwr down
    test "digital/pu48" !9F POP,maybe cause pwr down
-   wait 3
-   test "digital/u26"  !9F POP,Nopop !74AUP1G07GW
-   test "digital/u27"  !9F POP,Nopop !74AUP1G07GW
-   test "digital/u28"  !9F POP,Nopop !74AUP1G07GW
-   test "digital/u29"  !9F POP,Nopop !74AUP1G07GW
-   test "digital/u30"  !9F POP,Nopop !74AUP1G07GW
-   test "digital/u31"  !9F POP,Nopop !74AUP1G07GW
-   test "digital/u32"  !9F POP,Nopop !74AUP1G07GW
-   test "digital/u33"  !9F POP,Nopop !74AUP1G07GW
-
 
    !!test "digital/pu1"  !1M POP,P48V_AUX_0, test by pwr_check
    !!test "digital/pu3"  !1M POP,P48V_AUX_1, test by pwr_check
